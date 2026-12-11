@@ -1,0 +1,14 @@
+{
+  "name": "rungta-university-event-hub",
+  "version": "2.0.0",
+  "description": "Rungta University Campus Event Handling Portal with SQLite persistence and authenticated Admin Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/verify.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

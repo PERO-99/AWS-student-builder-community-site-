@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tracks · AWS Student Builder Community Day</title>
+<title>Tracks &amp; Domains · Rungta University Event Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -16,38 +16,24 @@
 
 <header id="siteHeader">
   <div class="nav-inner">
-    <div class="brand">
-      <div style="width:36px; height:36px; background-color:#4db5ff; border-radius:4px; display:flex; align-items:center; justify-content:center; margin-right: 12px;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-          <rect x="9" y="9" width="6" height="6"></rect>
-          <line x1="9" y1="1" x2="9" y2="4"></line>
-          <line x1="15" y1="1" x2="15" y2="4"></line>
-          <line x1="9" y1="20" x2="9" y2="23"></line>
-          <line x1="15" y1="20" x2="15" y2="23"></line>
-          <line x1="20" y1="9" x2="23" y2="9"></line>
-          <line x1="20" y1="14" x2="23" y2="14"></line>
-          <line x1="1" y1="9" x2="4" y2="9"></line>
-          <line x1="1" y1="14" x2="4" y2="14"></line>
-        </svg>
-      </div>
+    <a href="index.html" class="brand">
+      <img src="assets/sbg-logo.svg" alt="AWS Student Builders Group" width="36" height="36" style="border-radius:6px;display:block;flex-shrink:0;margin-right:10px;">
       <div class="nav-brand-text">
-        <div style="font-weight:700; letter-spacing:1px; line-height:1.2; color:white; font-size:15px;" class="nav-brand-title">AWS Rungta University</div>
-        <div style="font-size:10px; color:var(--text-muted, #8b949e); text-transform:uppercase; letter-spacing:1px; margin-top:2px;" class="nav-brand-sub">Student Builder Group</div>
+        <div style="font-weight:700; letter-spacing:0.6px; line-height:1.2; color:white; font-size:14px;">Rungta University</div>
+        <div class="nav-brand-sub" style="font-size:10px; color:#8b949e; text-transform:uppercase; letter-spacing:1px; margin-top:2px;">AWS Student Builders Group</div>
       </div>
-    </div>
+    </a>
     <nav class="links">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
+      <a href="events.html">Events</a>
       <a href="tracks.html" class="active">Tracks</a>
       <a href="agenda.html">Agenda</a>
       <a href="speakers.html">Speakers</a>
-      <a href="venue.html">Venue &amp; FAQ</a>
+      <a href="venue.html">Venues</a>
+      <a href="about.html">About</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;">
-      <button class="btn-icon" data-share aria-label="Share this page">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-      </button>
+      <a href="/admin-login" class="nav-admin-link">Admin Portal</a>
       <a href="register.html" class="btn btn-primary">Register</a>
       <div class="burger" id="burger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
     </div>
@@ -56,138 +42,114 @@
 
 <div class="mobile-menu glass glass-tight" id="mobileMenu">
   <a href="index.html">Home</a>
-  <a href="about.html">About</a>
+  <a href="events.html">Events</a>
   <a href="tracks.html" class="active">Tracks</a>
   <a href="agenda.html">Agenda</a>
   <a href="speakers.html">Speakers</a>
-  <a href="venue.html">Venue &amp; FAQ</a>
+  <a href="venue.html">Venues</a>
+  <a href="about.html">About</a>
   <a href="register.html">Register</a>
 </div>
 
 <main>
-
   <section class="page-hero wrap">
-    <div class="eyebrow" style="justify-content:center;">03 // Choose your lane</div>
-    <h1>Six tracks. Zero filler.</h1>
-    <p>Every track is led by a working practitioner and ends with a hands-on build, not just a slide deck. Filter by interest below.</p>
+    <div class="eyebrow" style="justify-content:center;">03 // Campus Tracks &amp; Domains</div>
+    <h1>Tracks Across Every Campus Event.</h1>
+    <p>From flagship AWS Cloud &amp; GenAI tracks to 24-hour hackathon themes, cybersecurity CTFs, and cultural showcases.</p>
   </section>
 
   <section class="wrap" style="padding-top:0;">
-    <div class="tabs">
-      <button class="tab active" data-filter="all">All (6)</button>
-      <button class="tab" data-filter="ai">Generative AI</button>
-      <button class="tab" data-filter="infra">Infrastructure</button>
-      <button class="tab" data-filter="ops">DevOps</button>
-      <button class="tab" data-filter="security">Security</button>
-      <button class="tab" data-filter="community">Community</button>
+    <div class="tabs" id="trackCategoryTabs">
+      <button class="tab active" data-cat="all">All Categories</button>
+      <button class="tab" data-cat="Technical">Technical</button>
+      <button class="tab" data-cat="Hackathon">Hackathons</button>
+      <button class="tab" data-cat="Workshop">Workshops</button>
+      <button class="tab" data-cat="Seminar">Seminars</button>
+      <button class="tab" data-cat="Cultural">Cultural</button>
     </div>
 
-    <div class="track-grid">
-
-      <div class="track-card glass glass-tight reveal" data-cat="ai">
-        <div class="track-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg></div>
-        <span class="track-tag">TRACK 01 · GENERATIVE AI</span>
-        <h3>Generative AI &amp; Amazon Bedrock</h3>
-        <p>Prompt engineering, RAG basics, and shipping a small foundation-model app by end of session.</p>
-      </div>
-
-      <div class="track-card glass glass-tight reveal" data-cat="infra">
-        <div class="track-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg></div>
-        <span class="track-tag">TRACK 02 · INFRASTRUCTURE</span>
-        <h3>Serverless on AWS</h3>
-        <p>Lambda, API Gateway, and EventBridge — go from zero to a deployed API with no server to manage.</p>
-      </div>
-
-      <div class="track-card glass glass-tight reveal" data-cat="infra">
-        <div class="track-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <span class="track-tag">TRACK 03 · INFRASTRUCTURE</span>
-        <h3>Cloud Architecture Fundamentals</h3>
-        <p>Well-Architected basics for students: what actually breaks at scale, and how to design around it.</p>
-      </div>
-
-      <div class="track-card glass glass-tight reveal" data-cat="ops">
-        <div class="track-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
-        <span class="track-tag">TRACK 04 · DEVOPS</span>
-        <h3>DevOps &amp; CI/CD</h3>
-        <p>CodePipeline, containers, and GitHub Actions — automate the boring parts of shipping software.</p>
-      </div>
-
-      <div class="track-card glass glass-tight reveal" data-cat="security">
-        <div class="track-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.7 8 10 4.5-1.3 8-5 8-10V6l-8-4Z"/></svg></div>
-        <span class="track-tag">TRACK 05 · SECURITY</span>
-        <h3>Security in the Cloud</h3>
-        <p>IAM, least privilege, and the shared-responsibility model — build habits that survive production.</p>
-      </div>
-
-      <div class="track-card glass glass-tight reveal" data-cat="community">
-        <div class="track-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 10.5 16M15.8 7.2 13.5 16M8.5 6h7"/></svg></div>
-        <span class="track-tag">TRACK 06 · COMMUNITY</span>
-        <h3>Open Source &amp; Community</h3>
-        <p>How to make your first real contribution, and what the AWS Community Builders path looks like.</p>
-      </div>
-
-    </div>
+    <div class="track-grid" id="dynamicTracksGrid"></div>
   </section>
 
   <div class="wrap">
     <div class="register-banner glass reveal">
-      <h2>Pick a track. Reserve your seat.</h2>
-      <p>You'll confirm your track preference during registration — no need to decide right now.</p>
-      <a href="register.html" class="btn btn-primary btn-lg">Reserve your seat</a>
+      <h2>Pick an event &amp; reserve your seat.</h2>
+      <p>Select your event and preferred track during registration — instant digital pass issued upon submission.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="register.html" class="btn btn-primary btn-lg">Register Now</a>
+        <a href="events.html" class="btn btn-ghost btn-lg">Browse All Events</a>
+      </div>
     </div>
   </div>
-
 </main>
 
 <footer>
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand">
-          <div style="width:36px; height:36px; background-color:#4db5ff; border-radius:4px; display:flex; align-items:center; justify-content:center; margin-right: 12px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-              <rect x="9" y="9" width="6" height="6"></rect>
-              <line x1="9" y1="1" x2="9" y2="4"></line>
-              <line x1="15" y1="1" x2="15" y2="4"></line>
-              <line x1="9" y1="20" x2="9" y2="23"></line>
-              <line x1="15" y1="20" x2="15" y2="23"></line>
-              <line x1="20" y1="9" x2="23" y2="9"></line>
-              <line x1="20" y1="14" x2="23" y2="14"></line>
-              <line x1="1" y1="9" x2="4" y2="9"></line>
-              <line x1="1" y1="14" x2="4" y2="14"></line>
-            </svg>
-          </div>
-          <div class="nav-brand-text">
-            <div style="font-weight:700; letter-spacing:1px; line-height:1.2; color:white; font-size:15px;" class="nav-brand-title">AWS Rungta University</div>
-            <div style="font-size:10px; color:var(--text-muted, #8b949e); text-transform:uppercase; letter-spacing:1px; margin-top:2px;" class="nav-brand-sub">Student Builder Group</div>
-          </div>
-        </div>
-        <p>Organized by the AWS Cloud Club at Rungta University — a student-led community under the AWS Student Builder program.</p>
+        <div class="brand" style="display:flex;align-items:center;gap:8px;"><img src="assets/sbg-logo.svg" alt="AWS Student Builders Group" width="24" height="24" style="border-radius:4px;">Rungta University · Student Builders Group</div>
+        <p>Centralized campus event portal for Rungta University, Bhilai — connecting students with clubs, labs, and workshops.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
           <h5>Event</h5>
-          <a href="tracks.html">Tracks</a>
+          <a href="events.html">Events</a>
           <a href="agenda.html">Agenda</a>
           <a href="speakers.html">Speakers</a>
         </div>
         <div class="footer-col">
-          <h5>Info</h5>
-          <a href="venue.html">Venue &amp; FAQ</a>
+          <h5>Portal</h5>
+          <a href="venue.html">Venues &amp; FAQ</a>
           <a href="register.html">Register</a>
-          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 AWS Cloud Club, Rungta University</span>
+      <span>© 2026 Rungta University Event Cell</span>
       <span>Bhilai, Chhattisgarh, India</span>
     </div>
-    <p class="disclaimer">This is a community-organized, student-led event hosted by the AWS Cloud Club at Rungta University. It is not officially operated, sponsored, or endorsed by Amazon Web Services, Inc.</p>
   </div>
 </footer>
 
+<script src="assets/portal-api.js"></script>
 <script src="assets/app.js"></script>
+<script>
+(async function () {
+  const API = window.RungtaPortalAPI;
+  const esc = API.escapeHtml;
+  const catalog = await API.getCatalog(true);
+  let activeCat = 'all';
+
+  function renderTracks() {
+    const grid = document.getElementById('dynamicTracksGrid');
+    const events = catalog.events.filter(e => activeCat === 'all' || e.category === activeCat);
+    const cards = [];
+    events.forEach(ev => {
+      (ev.tracks || []).forEach((trackName, idx) => {
+        cards.push(`
+          <div class="track-card glass glass-tight">
+            <span class="track-tag">${esc(ev.category.toUpperCase())} · TRACK 0${idx + 1}</span>
+            <h3>${esc(trackName)}</h3>
+            <p style="margin-bottom:14px;">Part of <strong>${esc(ev.title)}</strong> (${esc(ev.displayDate)}) at ${esc(ev.venue)}.</p>
+            <a href="register.html?event=${encodeURIComponent(ev.id)}&track=${encodeURIComponent(trackName)}" style="color:var(--cyan);font-size:0.8rem;font-weight:600;">Register for this track →</a>
+          </div>`);
+      });
+    });
+    grid.innerHTML = cards.length ? cards.join('') : '<div class="glass" style="grid-column:1/-1;padding:32px;text-align:center;color:var(--slate);">No tracks in this category yet.</div>';
+  }
+
+  document.querySelectorAll('#trackCategoryTabs .tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#trackCategoryTabs .tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderTracks();
+    });
+  });
+
+  renderTracks();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AWS Student Builders Group Logo">
+  <defs>
+    <linearGradient id="sbgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2430"/>
+      <stop offset="100%" stop-color="#11161d"/>
+    </linearGradient>
+    <linearGradient id="sbgBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4db5ff"/>
+      <stop offset="100%" stop-color="#2294e6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#sbgGrad)" stroke="#4db5ff" stroke-width="2.4"/>
+  <!-- Cloud silhouette -->
+  <path d="M21 37h23a7.5 7.5 0 0 0 1.4-14.87A11 11 0 0 0 24.4 20.5a8.5 8.5 0 0 0-3.4 16.5z" fill="none" stroke="url(#sbgBlue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Builder code brackets inside cloud -->
+  <path d="M26 26l-3.5 3.2L26 32.4M38 26l3.5 3.2L38 32.4M33.5 24.5l-3 9.5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- AWS-inspired builder smile arc -->
+  <path d="M18 45.5c8.5 5.2 19.5 5.2 28 0" fill="none" stroke="#FF9900" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43 43.2l4.2 1.8-1.4 4.3" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Venue &amp; FAQ · AWS Student Builder Community Day</title>
+<title>Campus Venues &amp; FAQ · Rungta University Event Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+  .venues-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; margin-bottom: 56px; }
+  .venue-card { padding: 24px; }
+  .venue-cap { font-size: 0.74rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .venue-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .venue-card p { font-size: 0.85rem; color: var(--slate); margin-bottom: 12px; }
+  .venue-events { font-size: 0.78rem; color: #FF9900; padding-top: 10px; border-top: 1px solid var(--panel-border); }
+</style>
 </head>
 <body>
 
@@ -16,38 +24,23 @@
 
 <header id="siteHeader">
   <div class="nav-inner">
-    <div class="brand">
-      <div style="width:36px; height:36px; background-color:#4db5ff; border-radius:4px; display:flex; align-items:center; justify-content:center; margin-right: 12px;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-          <rect x="9" y="9" width="6" height="6"></rect>
-          <line x1="9" y1="1" x2="9" y2="4"></line>
-          <line x1="15" y1="1" x2="15" y2="4"></line>
-          <line x1="9" y1="20" x2="9" y2="23"></line>
-          <line x1="15" y1="20" x2="15" y2="23"></line>
-          <line x1="20" y1="9" x2="23" y2="9"></line>
-          <line x1="20" y1="14" x2="23" y2="14"></line>
-          <line x1="1" y1="9" x2="4" y2="9"></line>
-          <line x1="1" y1="14" x2="4" y2="14"></line>
-        </svg>
-      </div>
+    <a href="index.html" class="brand">
+      <img src="assets/sbg-logo.svg" alt="AWS Student Builders Group" width="36" height="36" style="border-radius:6px;display:block;flex-shrink:0;margin-right:10px;">
       <div class="nav-brand-text">
-        <div style="font-weight:700; letter-spacing:1px; line-height:1.2; color:white; font-size:15px;" class="nav-brand-title">AWS Rungta University</div>
-        <div style="font-size:10px; color:var(--text-muted, #8b949e); text-transform:uppercase; letter-spacing:1px; margin-top:2px;" class="nav-brand-sub">Student Builder Group</div>
+        <div style="font-weight:700; letter-spacing:0.6px; line-height:1.2; color:white; font-size:14px;">Rungta University</div>
+        <div class="nav-brand-sub" style="font-size:10px; color:#8b949e; text-transform:uppercase; letter-spacing:1px; margin-top:2px;">AWS Student Builders Group</div>
       </div>
-    </div>
+    </a>
     <nav class="links">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="tracks.html">Tracks</a>
-      <a href="agenda.html">Agenda</a>
+      <a href="events.html">Events</a>
       <a href="speakers.html">Speakers</a>
-      <a href="venue.html" class="active">Venue &amp; FAQ</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="venue.html" class="active">Venues</a>
+      <a href="about.html">About</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;">
-      <button class="btn-icon" data-share aria-label="Share this page">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-      </button>
+      <a href="/admin-login" class="nav-admin-link">Admin Portal</a>
       <a href="register.html" class="btn btn-primary">Register</a>
       <div class="burger" id="burger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
     </div>
@@ -56,36 +49,37 @@
 
 <div class="mobile-menu glass glass-tight" id="mobileMenu">
   <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="tracks.html">Tracks</a>
-  <a href="agenda.html">Agenda</a>
+  <a href="events.html">Events</a>
   <a href="speakers.html">Speakers</a>
-  <a href="venue.html" class="active">Venue &amp; FAQ</a>
+  <a href="agenda.html">Agenda</a>
+  <a href="venue.html" class="active">Venues</a>
+  <a href="about.html">About</a>
   <a href="register.html">Register</a>
 </div>
 
 <main>
-
   <section class="page-hero wrap">
-    <div class="eyebrow" style="justify-content:center;">07 // Getting there</div>
-    <h1>Rungta University, Bhilai.</h1>
-    <p>Everything you need to find the venue, plus answers before you register.</p>
+    <div class="eyebrow" style="justify-content:center;">07 // Campus Infrastructure</div>
+    <h1>Rungta University Venues.</h1>
+    <p>Auditoriums, innovation labs, seminar halls, and open-air stages across Kohka-Kurud Road, Bhilai.</p>
   </section>
 
   <section class="wrap" style="padding-top:0;">
+    <div class="venues-grid" id="venuesGrid"></div>
+
     <div class="venue-grid">
       <div class="venue-copy reveal">
         <h3>Kohka-Kurud Road, Bhilai</h3>
-        <p>Chhattisgarh 490024 — the day runs across the Main Auditorium and the Innovation Labs building, both on the main campus.</p>
+        <p>Chhattisgarh 490024 — central campus accessible via Bhilai &amp; Durg transit routes with dedicated student parking.</p>
         <ul class="venue-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>On-campus auditorium seating 500, plus two dedicated innovation labs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>5 event-ready halls &amp; labs totaling 1,800+ combined seats</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2M7 15V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"/></svg>Free on-campus parking for two-wheelers and cars</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1"/></svg>Hostel tie-ups available for outstation students — ask at check-in</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>Digital Registration ID check-in desks at each block entrance</li>
         </ul>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Rungta+University+Bhilai+Chhattisgarh" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Rungta+University+Bhilai+Chhattisgarh" target="_blank" rel="noopener">Get Google Maps Directions</a>
       </div>
       <div class="map-card reveal">
-        <img src="https://images.pexels.com/photos/730819/pexels-photo-730819.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A university auditorium with tiered seating">
+        <img src="https://images.pexels.com/photos/730819/pexels-photo-730819.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Rungta University Auditorium">
         <div class="pin">
           <div class="pin-dot"></div>
           <span>Rungta University</span>
@@ -97,71 +91,44 @@
 
   <section class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Before you register</div>
-      <h2>Frequently asked</h2>
+      <div class="eyebrow">Frequently Asked</div>
+      <h2>Campus Event Guidelines</h2>
     </div>
     <div id="faqList" style="max-width:760px;"></div>
   </section>
-
-  <div class="wrap">
-    <div class="register-banner glass reveal">
-      <h2>500 seats. First come, first built.</h2>
-      <p>Registration takes under a minute and holds your seat instantly — no payment, no catch.</p>
-      <a href="register.html" class="btn btn-primary btn-lg">Reserve your seat</a>
-    </div>
-  </div>
-
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <div style="width:36px; height:36px; background-color:#4db5ff; border-radius:4px; display:flex; align-items:center; justify-content:center; margin-right: 12px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-              <rect x="9" y="9" width="6" height="6"></rect>
-              <line x1="9" y1="1" x2="9" y2="4"></line>
-              <line x1="15" y1="1" x2="15" y2="4"></line>
-              <line x1="9" y1="20" x2="9" y2="23"></line>
-              <line x1="15" y1="20" x2="15" y2="23"></line>
-              <line x1="20" y1="9" x2="23" y2="9"></line>
-              <line x1="20" y1="14" x2="23" y2="14"></line>
-              <line x1="1" y1="9" x2="4" y2="9"></line>
-              <line x1="1" y1="14" x2="4" y2="14"></line>
-            </svg>
-          </div>
-          <div class="nav-brand-text">
-            <div style="font-weight:700; letter-spacing:1px; line-height:1.2; color:white; font-size:15px;" class="nav-brand-title">AWS Rungta University</div>
-            <div style="font-size:10px; color:var(--text-muted, #8b949e); text-transform:uppercase; letter-spacing:1px; margin-top:2px;" class="nav-brand-sub">Student Builder Group</div>
-          </div>
-        </div>
-        <p>Organized by the AWS Cloud Club at Rungta University — a student-led community under the AWS Student Builder program.</p>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h5>Event</h5>
-          <a href="tracks.html">Tracks</a>
-          <a href="agenda.html">Agenda</a>
-          <a href="speakers.html">Speakers</a>
-        </div>
-        <div class="footer-col">
-          <h5>Info</h5>
-          <a href="venue.html">Venue &amp; FAQ</a>
-          <a href="register.html">Register</a>
-          <a href="index.html">Home</a>
-        </div>
-      </div>
-    </div>
     <div class="footer-bottom">
-      <span>© 2026 AWS Cloud Club, Rungta University</span>
-      <span>Bhilai, Chhattisgarh, India</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;"><img src="assets/sbg-logo.svg" alt="AWS Student Builders Group" width="22" height="22" style="border-radius:4px;">© 2026 Rungta University · AWS Student Builders Group · <a href="mailto:ap2027286@gmail.com" style="color:var(--cyan);">ap2027286@gmail.com</a></span>
+      <span><a href="events.html" style="color:var(--cyan);">Events</a> · <a href="register.html" style="color:var(--cyan);">Register</a> · <a href="about.html" style="color:var(--cyan);">About</a></span>
     </div>
-    <p class="disclaimer">This is a community-organized, student-led event hosted by the AWS Cloud Club at Rungta University. It is not officially operated, sponsored, or endorsed by Amazon Web Services, Inc. Venue photography courtesy of contributors on Pexels, used under the Pexels license; illustrative only, not the actual campus building.</p>
   </div>
 </footer>
 
+<script src="assets/portal-api.js"></script>
 <script src="assets/app.js"></script>
+<script>
+(async function () {
+  const API = window.RungtaPortalAPI;
+  const esc = API.escapeHtml;
+  const catalog = await API.getCatalog(true);
+  document.getElementById('venuesGrid').innerHTML = catalog.venues.map(v => {
+    const hosted = catalog.events.filter(e => e.venue === v.name);
+    return `
+      <div class="venue-card glass glass-tight">
+        <div class="venue-cap">${esc(v.block)} · Capacity ${v.capacity}</div>
+        <h3>${esc(v.name)}</h3>
+        <p>${esc(v.facilities)}</p>
+        <div class="venue-events">
+          ${hosted.length
+            ? 'Hosted Events: ' + hosted.map(h => esc(h.title)).join(', ')
+            : 'Status: ' + esc(v.status)}
+        </div>
+      </div>`;
+  }).join('');
+})();
+</script>
 </body>
 </html>

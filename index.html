@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AWS Student Builder Community Day | Rungta University · Sep 12, 2026</title>
-<meta name="description" content="Join the biggest cloud computing event at Rungta University, Bhilai. Free hands-on AWS workshops, expert speakers, build sprints — Sep 12, 2026.">
+<title>Rungta University Event Hub | AWS Student Builder &amp; Campus Events</title>
+<meta name="description" content="Official event portal for Rungta University, Bhilai. Explore AWS Student Builder Community Day, VYOM, RUVerse TechFest, Kiro Quest, Campus Treasure Hunt, and Hackathons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ===== DESIGN SYSTEM — MATCHING AWSSBGRUNGTAUNIVERSITY.ONLINE ===== */
 :root {
   --bg:        #161b22;
   --bg-card:   #1c222b;
   --accent:    #4db5ff;
   --accent-2:  #7ccbff;
   --orange:    #FF9900;
+  --green:     #34D399;
+  --amber:     #FBBF24;
   --text:      #ffffff;
-  --text-muted:#8b949e;
-  --border:    rgba(255,255,255,0.08);
-  --border-glow: rgba(77,181,255,0.35);
+  --text-muted:#9ba3ae;
+  --border:    rgba(255,255,255,0.09);
+  --border-hi: rgba(77,181,255,0.45);
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -33,21 +34,88 @@ body {
   font-size: 14px;
 }
 
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+/* ===== AMBIENT BACKGROUND LAYERS (NO CANVAS STRINGS) ===== */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(77,181,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,181,255,0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+.bg-glow {
+  position: fixed;
+  width: 560px; height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(77,181,255,0.14) 0%, transparent 70%);
+  top: -120px; right: -100px;
+  pointer-events: none;
+  z-index: 1;
+  animation: glowDrift 16s ease-in-out infinite alternate;
+}
+.bg-glow-2 {
+  position: fixed;
+  width: 440px; height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,153,0,0.08) 0%, transparent 70%);
+  bottom: -80px; left: -100px;
+  pointer-events: none;
+  z-index: 1;
+  animation: glowDrift 20s ease-in-out infinite alternate-reverse;
+}
+@keyframes glowDrift {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(45px, 60px); }
+}
+
+.notice-bar, .nav, .hero, .stats-strip, section, .footer {
+  position: relative;
+  z-index: 5;
+}
+
+/* ===== NOTICE BAR ===== */
+.notice-bar {
+  background: rgba(22,27,34,0.92);
+  border-bottom: 1px solid rgba(77,181,255,0.28);
+  padding: 8px 16px;
+  font-size: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.notice-bar.show { display: flex; }
+.notice-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--bg);
+  letter-spacing: 0.08em;
+}
+.notice-link {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-decoration: none;
+}
+.notice-link:hover { text-decoration: underline; }
 
 /* ===== NAVIGATION ===== */
 .nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
+  position: sticky;
+  top: 0;
   z-index: 1000;
-  background: rgba(22,27,34,0.2);
+  background: rgba(22,27,34,0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  transition: all 0.3s ease;
 }
 .nav-inner {
   max-width: 1200px;
@@ -55,31 +123,27 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 24px;
+  padding: 13px 24px;
+  gap: 16px;
 }
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   text-decoration: none;
   color: var(--text);
   font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 13px;
+  flex-shrink: 0;
 }
 .nav-logo-box {
-  width: 32px; height: 32px;
+  width: 36px; height: 36px;
   background: var(--accent);
   border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--bg);
 }
 .nav-links {
   display: flex;
-  gap: 28px;
+  gap: 22px;
   list-style: none;
 }
 .nav-links a {
@@ -88,29 +152,37 @@ body {
   font-size: 13px;
   font-weight: 400;
   transition: color 0.2s;
-  font-family: var(--font-sans);
-  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.nav-admin {
+  padding: 8px 14px;
+  border: 1px solid rgba(77,181,255,0.45);
+  color: var(--accent);
+  background: rgba(77,181,255,0.08);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-admin:hover { background: rgba(77,181,255,0.18); border-color: var(--accent); }
 .nav-cta {
   padding: 8px 18px;
   background: var(--accent);
   color: var(--bg);
-  border: none;
   border-radius: 3px;
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 12px;
-  cursor: pointer;
   text-decoration: none;
-  display: inline-block;
   transition: all 0.2s;
-  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
-.nav-cta:hover {
-  background: var(--accent-2);
-  box-shadow: 0 0 20px rgba(77,181,255,0.4);
-}
+.nav-cta:hover { background: var(--accent-2); box-shadow: 0 0 20px rgba(77,181,255,0.4); }
 .mobile-btn {
   display: none; background: none;
   border: 1px solid var(--border); color: var(--text);
@@ -121,14 +193,14 @@ body {
 .mobile-menu {
   display: none;
   position: fixed;
-  top: 57px; left: 0; right: 0;
+  top: 63px; left: 0; right: 0;
   background: rgba(22,27,34,0.98);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
-  padding: 20px 24px;
+  padding: 18px 24px;
   z-index: 999;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 .mobile-menu.open { display: flex; }
 .mobile-menu a {
@@ -139,107 +211,61 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* ===== HERO — VIDEO/IMAGE SLIDESHOW BG ===== */
+/* ===== HERO — BRIGHT ORIGINAL + VYOM & TECHFEST SLIDESHOW ===== */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 86px 24px 76px;
+  border-bottom: 1px solid var(--border);
   overflow: hidden;
-  padding: 80px 24px 60px;
+  z-index: 1;
 }
-
-/* Slideshow container */
-.slideshow {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
+.slideshow { position: absolute; inset: 0; z-index: 0; }
 .slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  transition: opacity 1.5s ease-in-out;
-  animation: kenBurns 12s ease-in-out infinite;
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 1.5s ease-in-out;
+  animation: kenBurns 14s ease-in-out infinite;
 }
-.slide.active { opacity: 1; }
-.slide:nth-child(1) {
-  background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/9d49594c1346046ca263a2e79669f2469e4b8e9e.webp');
-  animation-delay: 0s;
-}
-.slide:nth-child(2) {
-  background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/f94e5476be31c5ac5b9f9a711703a751cdd01599.webp');
-  animation-delay: -8s;
-}
-.slide:nth-child(3) {
-  background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/b517d98c1984dd614d2bbe1fec2cabdbafbb58b6.webp');
-  animation-delay: -4s;
-}
-.slide:nth-child(4) {
-  background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/c443e7d641ee0f27137d5b20c04b851cfaa32a25.webp');
-  animation-delay: -6s;
-}
+.slide.active { opacity: 0.9; }
+.slide:nth-child(1) { background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/9d49594c1346046ca263a2e79669f2469e4b8e9e.webp'); animation-delay: 0s; }
+.slide:nth-child(2) { background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/f94e5476be31c5ac5b9f9a711703a751cdd01599.webp'); animation-delay: -3s; }
+.slide:nth-child(3) { background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/b517d98c1984dd614d2bbe1fec2cabdbafbb58b6.webp'); animation-delay: -6s; }
+.slide:nth-child(4) { background-image: url('https://kimi-web-img.moonshot.cn/img/rungta.ac.in/c443e7d641ee0f27137d5b20c04b851cfaa32a25.webp'); animation-delay: -9s; }
+.slide:nth-child(5) { background-image: url('assets/gallery/vyom-main.webp'); animation-delay: -2s; }
+.slide:nth-child(6) { background-image: url('assets/gallery/techfest-1.webp'); animation-delay: -5s; }
+.slide:nth-child(7) { background-image: url('assets/gallery/techfest-2.webp'); animation-delay: -8s; }
+.slide:nth-child(8) { background-image: url('assets/gallery/hackathon-campus.webp'); animation-delay: -11s; }
 @keyframes kenBurns {
-  0%   { transform: scale(1)    translate(0%, 0%); }
+  0%   { transform: scale(1) translate(0%, 0%); }
   50%  { transform: scale(1.06) translate(-1%, 0.5%); }
-  100% { transform: scale(1)    translate(0%, 0%); }
+  100% { transform: scale(1) translate(0%, 0%); }
 }
-
-/* Dark overlay layers */
-.slide-overlay {
+.hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(22,27,34,0.72) 0%,
-    rgba(22,27,34,0.55) 40%,
-    rgba(22,27,34,0.82) 80%,
-    rgba(22,27,34,0.98) 100%
+    rgba(22,27,34,0.48) 0%,
+    rgba(22,27,34,0.32) 45%,
+    rgba(22,27,34,0.80) 100%
   );
 }
-/* Cyberpunk grid overlay */
-.grid-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background-image:
-    linear-gradient(rgba(77,181,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(77,181,255,0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-}
-/* Cyan radial accent */
-.hero-glow {
-  position: absolute;
-  width: 600px; height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(77,181,255,0.12) 0%, transparent 70%);
-  top: 10%; left: 50%;
-  transform: translateX(-50%);
-  filter: blur(60px);
-  z-index: 3;
-  pointer-events: none;
-}
-
 .hero-content {
   position: relative;
-  z-index: 10;
-  max-width: 900px;
+  z-index: 6;
+  max-width: 860px;
   text-align: center;
 }
-
-/* Badge */
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: rgba(77,181,255,0.08);
-  border: 1px solid rgba(77,181,255,0.25);
+.hero-kicker {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(22,27,34,0.72);
+  border: 1px solid rgba(77,181,255,0.35);
   border-radius: 2px;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -247,683 +273,503 @@ body {
   color: var(--accent);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
-.badge-dot {
-  width: 6px; height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  animation: blink 2s ease-in-out infinite;
-}
-@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
-
-/* Hero title — IBM Plex Mono, smaller than before */
 .hero-title {
   font-family: var(--font-mono);
-  font-size: clamp(30px, 5.5vw, 64px);
+  font-size: clamp(30px, 5.2vw, 60px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
   margin-bottom: 16px;
   color: var(--text);
+  text-shadow: 0 2px 18px rgba(0,0,0,0.45);
 }
-.hero-title .accent-line {
-  color: var(--accent);
-}
-.hero-title .orange-line {
-  color: var(--orange);
-}
-
+.hero-title .accent-line { color: var(--accent); }
+.hero-title .orange-line { color: var(--orange); }
 .hero-sub {
   font-family: var(--font-sans);
-  font-size: clamp(13px, 1.8vw, 16px);
-  color: var(--text-muted);
-  max-width: 540px;
+  font-size: clamp(14px, 1.8vw, 16px);
+  color: #dbe4ef;
+  max-width: 580px;
   margin: 0 auto 28px;
   line-height: 1.65;
-  font-weight: 400;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.5);
 }
-
-/* Meta chips */
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 32px;
-}
-.meta-chip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.meta-chip .icon { font-size: 13px; }
-
-/* CTA buttons */
 .hero-btns {
   display: flex;
   gap: 12px;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 52px;
-}
-.btn-primary {
-  padding: 12px 28px;
-  background: var(--accent);
-  color: var(--bg);
-  border: none;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 12px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.25s;
-  letter-spacing: 0.02em;
-  box-shadow: 0 0 28px rgba(77,181,255,0.35);
-}
-.btn-primary:hover {
-  background: var(--accent-2);
-  box-shadow: 0 0 40px rgba(77,181,255,0.55);
-  transform: translateY(-1px);
-}
-.btn-ghost {
-  padding: 12px 28px;
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 12px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.25s;
-  letter-spacing: 0.02em;
-}
-.btn-ghost:hover {
-  border-color: rgba(77,181,255,0.4);
-  color: var(--accent);
-  background: rgba(77,181,255,0.04);
-}
-
-/* Countdown */
-.countdown {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.cd-item {
-  width: 76px;
-  padding: 16px 10px;
-  background: rgba(28,34,43,0.9);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  text-align: center;
-}
-.cd-val {
-  font-family: var(--font-mono);
-  font-size: 28px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-.cd-label {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-}
-
-/* Slide dots */
-.slide-dots {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-  z-index: 10;
-}
-.sdot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  cursor: pointer;
-  transition: all 0.3s;
-}
-.sdot.active {
-  background: var(--accent);
-  box-shadow: 0 0 8px rgba(77,181,255,0.6);
-  width: 20px;
-  border-radius: 3px;
-}
-
-/* ===== SECTIONS ===== */
-section {
-  position: relative;
-  z-index: 1;
-  padding: 80px 24px;
-}
-.container { max-width: 1200px; margin: 0 auto; }
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.section-title {
-  font-family: var(--font-mono);
-  font-size: clamp(20px, 3vw, 32px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin-bottom: 12px;
-}
-.section-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  max-width: 520px;
-  line-height: 1.7;
-}
-.section-header { margin-bottom: 48px; }
-.section-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-}
-
-/* ===== REVEAL ===== */
-.reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s cubic-bezier(0.4,0,0.2,1); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.delay-1 { transition-delay: 0.08s; }
-.delay-2 { transition-delay: 0.16s; }
-.delay-3 { transition-delay: 0.24s; }
-.delay-4 { transition-delay: 0.32s; }
-
-/* ===== STATS ===== */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-}
-.stat-cell {
-  background: var(--bg);
-  padding: 32px 24px;
-  text-align: center;
-  transition: background 0.2s;
-}
-.stat-cell:hover { background: var(--bg-card); }
-.stat-num {
-  font-family: var(--font-mono);
-  font-size: 36px;
-  font-weight: 700;
-  color: var(--accent);
-  line-height: 1;
-  margin-bottom: 6px;
-}
-.stat-lbl {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-/* ===== ABOUT ===== */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
-}
-.about-img {
-  position: relative;
-  aspect-ratio: 4/3;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-.about-img img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-.about-img:hover img { transform: scale(1.04); }
-.about-img-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(77,181,255,0.06) 0%, transparent 50%);
-  pointer-events: none;
-}
-/* Cyber corner marks */
-.about-img::before, .about-img::after {
-  content: '';
-  position: absolute;
-  width: 16px; height: 16px;
-  border-color: var(--accent);
-  border-style: solid;
-  z-index: 2;
-}
-.about-img::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
-.about-img::after  { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
-.about-content h3 {
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 14px;
-  letter-spacing: -0.02em;
-}
-.about-content p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.75;
-  margin-bottom: 12px;
-}
-.feature-list { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-.feature-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-.feature-list li::before {
-  content: '▸';
-  color: var(--accent);
-  font-size: 11px;
-  flex-shrink: 0;
-}
-
-/* ===== TRACKS ===== */
-.tracks-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-}
-.track-cell {
-  background: var(--bg);
-  padding: 26px 22px;
-  transition: background 0.2s, border-left-color 0.2s;
-  border-left: 2px solid transparent;
-  cursor: default;
-}
-.track-cell:hover {
-  background: var(--bg-card);
-  border-left-color: var(--accent);
-}
-.track-tag {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.track-icon { font-size: 20px; margin-bottom: 10px; }
-.track-cell h3 {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.track-cell p {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-/* ===== SPEAKERS ===== */
-.speakers-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-.speaker-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  transition: border-color 0.25s, transform 0.25s;
-}
-.speaker-card:hover {
-  border-color: rgba(77,181,255,0.35);
-  transform: translateY(-4px);
-}
-.speaker-img {
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  position: relative;
-}
-.speaker-img img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  filter: grayscale(20%);
-  transition: filter 0.3s, transform 0.5s;
-}
-.speaker-card:hover .speaker-img img {
-  filter: grayscale(0%);
-  transform: scale(1.05);
-}
-.speaker-info { padding: 16px; }
-.speaker-name {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 3px;
-}
-.speaker-role {
-  font-size: 11px;
-  color: var(--accent);
-  font-weight: 500;
-  margin-bottom: 2px;
-}
-.speaker-org { font-size: 11px; color: var(--text-muted); }
-
-/* ===== PHOTO STRIP ===== */
-.photo-strip {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-.photo-strip img {
-  width: 100%; height: 220px;
-  object-fit: cover;
-  display: block;
-  filter: grayscale(15%);
-  transition: filter 0.4s, transform 0.5s;
-}
-.photo-strip img:hover {
-  filter: grayscale(0%);
-  transform: scale(1.03);
-}
-
-/* ===== CTA BANNER ===== */
-.cta-banner {
-  text-align: center;
-  padding: 80px 24px;
-  position: relative;
-}
-.cta-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(77,181,255,0.04) 50%, transparent 100%);
-  pointer-events: none;
-}
-.cta-banner h2 {
-  font-family: var(--font-mono);
-  font-size: clamp(18px, 3vw, 28px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-}
-.cta-banner p {
-  font-size: 13px;
-  color: var(--text-muted);
-  max-width: 460px;
-  margin: 0 auto 28px;
-}
-.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-/* ===== MARQUEE ===== */
-.marquee-wrap {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-  padding: 14px 0;
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-  gap: 10px;
-}
-@keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
-.mchip {
-  padding: 5px 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  letter-spacing: 0.04em;
-}
-
-/* ===== FOOTER ===== */
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 48px 24px 28px;
-}
-.footer-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 48px;
   margin-bottom: 36px;
 }
-.footer-brand {
+.btn-primary {
+  padding: 12px 26px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 24px rgba(77,181,255,0.3);
+}
+.btn-primary:hover { background: var(--accent-2); box-shadow: 0 0 32px rgba(77,181,255,0.5); transform: translateY(-1px); }
+.btn-ghost {
+  padding: 12px 26px;
+  background: rgba(22,27,34,0.65);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(77,181,255,0.08); }
+
+.countdown-box {
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
 }
-.footer-brand-box {
-  width: 26px; height: 26px;
-  background: var(--accent);
-  border-radius: 3px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700;
-  color: var(--bg);
+.countdown-caption {
   font-family: var(--font-mono);
-}
-.footer-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
-.footer-soc { display: flex; gap: 8px; }
-.footer-soc a {
-  width: 30px; height: 30px;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: all 0.2s;
-}
-.footer-soc a:hover { border-color: var(--accent); color: var(--accent); }
-.footer-col-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10px;
+  color: #cbd5e1;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 16px;
-  color: var(--text-muted);
 }
-.footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-.footer-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 12px;
-  transition: color 0.2s;
+.countdown { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cd-item {
+  width: 76px;
+  padding: 14px 10px;
+  background: rgba(22,27,34,0.85);
+  border: 1px solid rgba(77,181,255,0.22);
+  border-radius: 2px;
+  text-align: center;
 }
-.footer-links a:hover { color: var(--accent); }
-.footer-bottom {
+.cd-val { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.cd-label { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+
+.slide-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 6; }
+.sdot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: all 0.3s; }
+.sdot.active { background: var(--accent); width: 20px; border-radius: 3px; }
+
+/* ===== STATS BAR ===== */
+.stats-strip {
+  background: rgba(22,27,34,0.72);
+  border-bottom: 1px solid var(--border);
+}
+.stats-grid {
   max-width: 1200px;
   margin: 0 auto;
-  border-top: 1px solid var(--border);
-  padding-top: 20px;
-  font-size: 11px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
 }
+.stat-cell {
+  padding: 28px 20px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: rgba(28,34,43,0.78); }
+.stat-num { font-family: var(--font-mono); font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+.stat-lbl { font-size: 12px; color: var(--text-muted); }
 
-/* ===== RESPONSIVE ===== */
+/* ===== SECTIONS ===== */
+section { padding: 72px 24px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+.section-title { font-family: var(--font-mono); font-size: clamp(20px, 3vw, 32px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 8px; }
+.section-desc { font-size: 13px; color: var(--text-muted); max-width: 560px; line-height: 1.7; }
+.section-header { margin-bottom: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+
+/* ===== EVENTS GRID ===== */
+.events-toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.cat-tab {
+  padding: 7px 14px; background: rgba(28,34,43,0.85); border: 1px solid var(--border);
+  border-radius: 2px; color: var(--text-muted); font-family: var(--font-mono); font-size: 11px;
+  cursor: pointer; transition: all 0.2s;
+}
+.cat-tab:hover { border-color: var(--border-hi); color: var(--text); }
+.cat-tab.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+.search-input {
+  background: rgba(28,34,43,0.85); border: 1px solid var(--border); color: var(--text);
+  padding: 8px 14px; border-radius: 3px; font-family: var(--font-mono); font-size: 12px; min-width: 240px; outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.event-card {
+  background: rgba(28,34,43,0.84);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.event-card:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+.event-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid var(--border); background: #10151d; }
+.event-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-badges {
+  position: absolute; top: 10px; left: 10px; right: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.ev-cat {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  padding: 3px 8px; background: rgba(22,27,34,0.9); border: 1px solid rgba(77,181,255,0.35);
+  color: var(--accent); border-radius: 2px; text-transform: uppercase;
+}
+.ev-status {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  padding: 3px 8px; text-transform: uppercase; border-radius: 2px;
+}
+.st-open { background: rgba(52,211,153,0.2); color: var(--green); border: 1px solid rgba(52,211,153,0.4); }
+.st-filling { background: rgba(251,191,36,0.2); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+.st-upcoming { background: rgba(77,181,255,0.2); color: var(--accent); border: 1px solid rgba(77,181,255,0.4); }
+.st-closed, .st-completed { background: rgba(148,163,184,0.2); color: var(--text-muted); border: 1px solid var(--border); }
+
+.event-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.event-org { font-family: var(--font-mono); font-size: 10px; color: var(--orange); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.event-title { font-family: var(--font-mono); font-size: 15px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.event-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; flex: 1; }
+.event-meta { display: flex; flex-direction: column; gap: 5px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 14px; }
+.meta-line { display: flex; align-items: center; gap: 7px; }
+.meta-line svg { width: 14px; height: 14px; stroke: var(--accent); flex-shrink: 0; }
+.seat-bar-wrap { margin-bottom: 14px; }
+.seat-bar-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-bottom: 5px; }
+.seat-bar { height: 5px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+.seat-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--orange)); }
+.event-actions { display: flex; gap: 8px; }
+.event-actions a { flex: 1; padding: 9px 12px; font-size: 11px; }
+
+/* ===== VYOM & TECHFEST GALLERY ===== */
+.gallery-band {
+  background: rgba(22,27,34,0.68);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.gallery-card {
+  background: rgba(28,34,43,0.88);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.gallery-card:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+.gallery-img { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--border); background: #0f141c; }
+.gallery-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.gallery-card:hover .gallery-img img { transform: scale(1.04); }
+.gallery-cap { padding: 12px 14px; }
+.gallery-tag { font-family: var(--font-mono); font-size: 10px; color: var(--orange); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.gallery-title { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text); }
+
+/* ===== ABOUT ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.about-img { position: relative; aspect-ratio: 16/10; overflow: hidden; border: 1px solid var(--border); }
+.about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-img::before, .about-img::after { content: ''; position: absolute; width: 16px; height: 16px; border-color: var(--accent); border-style: solid; z-index: 2; }
+.about-img::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+.about-img::after { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+.about-content h3 { font-family: var(--font-mono); font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: 14px; }
+.about-content p { font-size: 13px; color: var(--text-muted); line-height: 1.75; margin-bottom: 12px; }
+.feature-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+.feature-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+.feature-list li::before { content: '▸'; color: var(--accent); font-size: 11px; }
+
+/* ===== SPEAKERS ===== */
+.speakers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.speaker-card { background: rgba(28,34,43,0.85); border: 1px solid var(--border); transition: border-color 0.25s, transform 0.25s; }
+.speaker-card:hover { border-color: var(--border-hi); transform: translateY(-4px); }
+.speaker-img { width: 100%; aspect-ratio: 1; overflow: hidden; }
+.speaker-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.speaker-info { padding: 14px; }
+.speaker-name { font-family: var(--font-mono); font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.speaker-role { font-size: 11px; color: var(--accent); font-weight: 500; margin-bottom: 2px; }
+.speaker-org { font-size: 11px; color: var(--text-muted); }
+
+/* ===== FOOTER ===== */
+.footer { border-top: 1px solid var(--border); padding: 48px 24px 28px; background: rgba(22,27,34,0.88); }
+.footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+.footer-brand { font-family: var(--font-mono); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.footer-brand-box { width: 26px; height: 26px; background: var(--accent); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--bg); font-family: var(--font-mono); }
+.footer-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 340px; }
+.footer-col-title { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; color: var(--text-muted); }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 12px; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border); padding-top: 20px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
 @media(max-width:1024px) {
+  .nav-links { display: none !important; }
+  .mobile-btn { display: flex !important; }
+  .events-grid, .gallery-grid { grid-template-columns: repeat(2,1fr); }
   .speakers-grid { grid-template-columns: repeat(2,1fr); }
   .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .stat-cell { border-bottom: 1px solid var(--border); }
 }
-@media(max-width:900px) {
-  .tracks-grid { grid-template-columns: repeat(2,1fr); }
-  .about-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .photo-strip { grid-template-columns: 1fr 1fr; }
-  .photo-strip img:last-child { display: none; }
+@media(max-width:860px) {
+  .about-grid, .footer-grid { grid-template-columns: 1fr; }
 }
 @media(max-width:640px) {
-  .nav-links, .nav-cta { display: none !important; }
-  .mobile-btn { display: flex !important; }
-  .tracks-grid { grid-template-columns: 1fr; }
-  .speakers-grid { grid-template-columns: 1fr 1fr; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .hero-btns { flex-direction: column; align-items: center; }
-  .photo-strip { grid-template-columns: 1fr; }
-}
-
-@media(max-width:640px) {
-  .nav-brand-sub { display: none !important; }
-  .nav-brand-title { font-size: 13px !important; letter-spacing: 0px !important; }
-  .nav-logo svg { width: 16px !important; height: 16px !important; }
-  .nav-logo > div:first-child { width: 28px !important; height: 28px !important; margin-right: 8px !important; }
-  .nav-logo { gap: 6px !important; }
-  .nav-inner { padding: 12px 16px !important; }
+  .nav-cta { display: none; }
+  .events-grid, .gallery-grid, .speakers-grid { grid-template-columns: 1fr; }
+  .search-input { width: 100%; }
 }
 </style>
 </head>
 <body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow-2"></div>
 
-<!-- NAV -->
+<div class="notice-bar" id="noticeBar">
+  <span class="notice-badge" id="noticeBadge">NOTICE</span>
+  <span id="noticeText"></span>
+  <a href="register.html" class="notice-link" id="noticeLink">Register →</a>
+</div>
+
 <nav class="nav" id="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
-      <div style="width:40px; height:40px; background-color:#4db5ff; border-radius:4px; display:flex; align-items:center; justify-content:center;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-          <rect x="9" y="9" width="6" height="6"></rect>
-          <line x1="9" y1="1" x2="9" y2="4"></line>
-          <line x1="15" y1="1" x2="15" y2="4"></line>
-          <line x1="9" y1="20" x2="9" y2="23"></line>
-          <line x1="15" y1="20" x2="15" y2="23"></line>
-          <line x1="20" y1="9" x2="23" y2="9"></line>
-          <line x1="20" y1="14" x2="23" y2="14"></line>
-          <line x1="1" y1="9" x2="4" y2="9"></line>
-          <line x1="1" y1="14" x2="4" y2="14"></line>
-        </svg>
-      </div>
-      <div class="nav-brand-text">
-        <div style="font-weight:700; letter-spacing:1px; line-height:1.2; color:white; font-size:15px;" class="nav-brand-title">AWS Rungta University</div>
-        <div style="font-size:10px; color:var(--text-muted, #8b949e); text-transform:uppercase; letter-spacing:1px; margin-top:2px;" class="nav-brand-sub">Student Builder Group</div>
+    <a href="index.html" class="nav-logo">
+      <img src="assets/sbg-logo.svg" alt="AWS Student Builders Group Logo" width="38" height="38" style="border-radius:6px;display:block;flex-shrink:0;">
+      <div>
+        <div style="font-weight:700; letter-spacing:0.6px; line-height:1.2; color:white; font-size:14px;">Rungta University</div>
+        <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">AWS Student Builders Group</div>
       </div>
     </a>
     <ul class="nav-links">
       <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="events.html">Events</a></li>
       <li><a href="speakers.html">Speakers</a></li>
-      <li><a href="tracks.html">Tracks</a></li>
       <li><a href="agenda.html">Agenda</a></li>
-      <li><a href="venue.html">Venue</a></li>
+      <li><a href="venue.html">Venues</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
-    <a href="register.html" class="nav-cta">Register Free</a>
-    <button class="mobile-btn" onclick="toggleMobile()" aria-label="Menu">☰</button>
+    <div class="nav-actions">
+      <a href="/admin-login" class="nav-admin">Admin Portal</a>
+      <a href="register.html" class="nav-cta">Register Free</a>
+      <button class="mobile-btn" onclick="toggleMobile()" aria-label="Menu">☰</button>
+    </div>
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="index.html">Home</a>
+  <a href="events.html">Campus Events</a>
   <a href="speakers.html">Speakers</a>
-  <a href="tracks.html">Tracks</a>
   <a href="agenda.html">Agenda</a>
-  <a href="venue.html">Venue</a>
+  <a href="venue.html">Venues &amp; FAQ</a>
+  <a href="about.html">About</a>
   <a href="register.html" style="color:var(--accent);">Register Free →</a>
 </div>
 
-<!-- ====== HERO ====== -->
-<section class="hero" id="hero">
-  <!-- Slideshow background -->
+<!-- HERO -->
+<section class="hero">
   <div class="slideshow" id="slideshow">
     <div class="slide active"></div>
     <div class="slide"></div>
     <div class="slide"></div>
     <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
   </div>
-  <div class="slide-overlay"></div>
-  <div class="grid-overlay"></div>
-  <div class="hero-glow"></div>
-
-  <!-- Content -->
+  <div class="hero-scrim"></div>
   <div class="hero-content">
-    <div class="hero-badge">
-      <span class="badge-dot"></span>
-      Registration Open · Sep 12, 2026
+    <div class="hero-kicker" style="display:inline-flex;align-items:center;gap:8px;">
+      <img src="assets/sbg-logo.svg" alt="Student Builders Group" width="18" height="18" style="border-radius:3px;display:block;">
+      <span>AWS Student Builders Group · Rungta University, Bhilai</span>
     </div>
     <h1 class="hero-title">
-      AWS Student Builder<br>
-      <span class="accent-line">Community</span> <span class="orange-line">Day</span>
+      Rungta University<br>
+      <span class="accent-line">Campus Event</span> <span class="orange-line">Hub</span>
     </h1>
-    <p class="hero-sub">Join the biggest cloud computing event at Rungta University. Learn from AWS experts, ship real projects, and connect with 500+ student builders.</p>
-    <div class="hero-meta">
-      <div class="meta-chip"><span class="icon">📍</span> Rungta University, Bhilai</div>
-      <div class="meta-chip"><span class="icon">📅</span> September 12, 2026</div>
-      <div class="meta-chip"><span class="icon">🕗</span> 8:30 AM – 6:00 PM</div>
-    </div>
+    <p class="hero-sub">AWS Student Builder Community Day, VYOM 2026, RUVerse TechFest, Kiro Quest, campus treasure hunts, and 24-hour hackathons across Rungta campus.</p>
     <div class="hero-btns">
-      <a href="register.html" class="btn-primary">Reserve Your Seat — It's Free</a>
-      <a href="agenda.html" class="btn-ghost">View the Agenda</a>
+      <a href="events.html" class="btn-primary">Explore Campus Events</a>
+      <a href="register.html" class="btn-ghost">Reserve Your Seat — Free</a>
     </div>
-    <div class="countdown">
-      <div class="cd-item"><div class="cd-val" id="d">00</div><div class="cd-label">Days</div></div>
-      <div class="cd-item"><div class="cd-val" id="h">00</div><div class="cd-label">Hrs</div></div>
-      <div class="cd-item"><div class="cd-val" id="m">00</div><div class="cd-label">Min</div></div>
-      <div class="cd-item"><div class="cd-val" id="s">00</div><div class="cd-label">Sec</div></div>
+    <div class="countdown-box">
+      <div class="countdown-caption" id="countdownCaption">Next Upcoming Event</div>
+      <div class="countdown">
+        <div class="cd-item"><div class="cd-val" id="d">00</div><div class="cd-label">Days</div></div>
+        <div class="cd-item"><div class="cd-val" id="h">00</div><div class="cd-label">Hrs</div></div>
+        <div class="cd-item"><div class="cd-val" id="m">00</div><div class="cd-label">Min</div></div>
+        <div class="cd-item"><div class="cd-val" id="s">00</div><div class="cd-label">Sec</div></div>
+      </div>
     </div>
   </div>
-
-  <!-- Slide indicator dots -->
   <div class="slide-dots" id="slideDots"></div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track" id="marquee"></div>
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-cell"><div class="stat-num" id="statEvents">—</div><div class="stat-lbl">Active Events</div></div>
+    <div class="stat-cell"><div class="stat-num" id="statRegs">—</div><div class="stat-lbl">Registered Students</div></div>
+    <div class="stat-cell"><div class="stat-num" id="statCapacity">—</div><div class="stat-lbl">Total Seat Capacity</div></div>
+    <div class="stat-cell"><div class="stat-num" id="statVenues">—</div><div class="stat-lbl">Campus Venues</div></div>
+  </div>
 </div>
 
-<!-- STATS -->
-<section style="padding:0;">
+<!-- UPCOMING EVENTS -->
+<section id="events">
   <div class="container">
-    <div class="stats-grid">
-      <div class="stat-cell reveal"><div class="stat-num" data-val="500">0</div><div class="stat-lbl">Student Builders</div></div>
-      <div class="stat-cell reveal delay-1"><div class="stat-num" data-val="6">0</div><div class="stat-lbl">Parallel Tracks</div></div>
-      <div class="stat-cell reveal delay-2"><div class="stat-num" data-val="12">0</div><div class="stat-lbl">Sessions & Labs</div></div>
-      <div class="stat-cell reveal delay-3"><div class="stat-num" data-val="1">0</div><div class="stat-lbl">Demo Night</div></div>
+    <div class="section-header">
+      <div>
+        <div class="section-label">Event Calendar</div>
+        <h2 class="section-title">Upcoming Campus Events</h2>
+        <p class="section-desc">Filter by category or search across student clubs and university departments.</p>
+      </div>
+      <a href="events.html" class="btn-ghost">View All Events →</a>
+    </div>
+
+    <div class="events-toolbar">
+      <div class="cat-tabs" id="catTabs">
+        <button class="cat-tab active" data-cat="all">All</button>
+        <button class="cat-tab" data-cat="Technical">Technical</button>
+        <button class="cat-tab" data-cat="Hackathon">Hackathons</button>
+        <button class="cat-tab" data-cat="Workshop">Workshops</button>
+        <button class="cat-tab" data-cat="Campus">Treasure Hunt &amp; Campus</button>
+        <button class="cat-tab" data-cat="Competition">Robotics</button>
+        <button class="cat-tab" data-cat="Cultural">Cultural</button>
+      </div>
+      <input type="search" id="eventSearch" class="search-input" placeholder="Search events, clubs, venues...">
+    </div>
+
+    <div class="events-grid" id="homeEventsGrid">
+      <div style="grid-column:1/-1;padding:36px;text-align:center;color:var(--text-muted);border:1px solid var(--border);background:var(--bg-card);">Loading campus events...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS, VYOM & TECHFEST PHOTO GALLERY -->
+<section class="gallery-band" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Campus Highlights</div>
+        <h2 class="section-title">Rungta Campus, VYOM &amp; RUVerse TechFest Gallery</h2>
+        <p class="section-desc">Iconic Rungta University campus landmarks alongside moments from VYOM 2026, RUVerse TechFest, and Smart India Hackathon.</p>
+      </div>
+      <a href="events.html" class="btn-ghost">Join Upcoming Fests →</a>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="https://kimi-web-img.moonshot.cn/img/rungta.ac.in/f94e5476be31c5ac5b9f9a711703a751cdd01599.webp" alt="Rungta University Block A" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">Campus · Block A</div>
+          <div class="gallery-title">Rungta University Main Academic Block</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="https://kimi-web-img.moonshot.cn/img/rungta.ac.in/b48286c9b3a3a4bc4780cb79aae392e437a9d9ae.webp" alt="Rungta University Central Library" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">Campus · Library</div>
+          <div class="gallery-title">Central Knowledge Resource Centre</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="https://kimi-web-img.moonshot.cn/img/rungta.ac.in/b517d98c1984dd614d2bbe1fec2cabdbafbb58b6.webp" alt="Rungta Seminar & Summit Hall" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">Campus · Summit Hall</div>
+          <div class="gallery-title">Central Auditorium &amp; Keynote Stage</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="https://kimi-web-img.moonshot.cn/img/rungta.ac.in/c443e7d641ee0f27137d5b20c04b851cfaa32a25.webp" alt="Rungta University Innovation Labs" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">Campus · Innovation</div>
+          <div class="gallery-title">Engineering &amp; Cloud Computing Labs</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/vyom-main.webp" alt="VYOM 2026 Rungta University" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">VYOM 2026 · Main Stage</div>
+          <div class="gallery-title">Nikhita Gandhi Concert &amp; Anand Kumar Keynote</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/techfest-1.webp" alt="RUVerse TechFest Mystery & Treasure Hunt" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">RUVerse TechFest · Quest</div>
+          <div class="gallery-title">Campus Cipher Trail &amp; Escape Room Challenge</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/techfest-2.webp" alt="RUVerse TechFest Quiz Finals" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">RUVerse TechFest · Stage</div>
+          <div class="gallery-title">Inter-Department Tech Quiz Finals</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/hackathon-campus.webp" alt="Smart India Hackathon at Rungta University" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">SIH &amp; Hackathons</div>
+          <div class="gallery-title">Smart India Hackathon Grand Finale Squads</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/hackathon-rungta.webp" alt="Rungta CodeSprint & Hackathon Teams" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">CodeSprint · Arena</div>
+          <div class="gallery-title">24-Hour Build Sprint &amp; Team Demos</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/techfest-4.webp" alt="RUVerse TechFest Chess Tournament" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">TechFest Arena</div>
+          <div class="gallery-title">Rapid Strategy &amp; Campus Chess Championship</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/techfest-3.webp" alt="RUMUN & Education Meet at Rungta" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">RUMUN &amp; Workshops</div>
+          <div class="gallery-title">Student Leadership &amp; Innovation Conclave</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-img"><img src="assets/gallery/techfest-5.webp" alt="RUVerse TechFest Gaming & Design Showcase" loading="lazy"></div>
+        <div class="gallery-cap">
+          <div class="gallery-tag">RUVerse TechFest · Design</div>
+          <div class="gallery-title">PixelCraft Design &amp; Esports Showcase</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -932,101 +778,42 @@ section {
 <section>
   <div class="container">
     <div class="about-grid">
-      <div class="about-img reveal">
+      <div class="about-img">
         <img src="https://kimi-web-img.moonshot.cn/img/rungta.ac.in/9d49594c1346046ca263a2e79669f2469e4b8e9e.webp" alt="Rungta University Campus" loading="lazy">
-        <div class="about-img-overlay"></div>
       </div>
-      <div class="about-content reveal delay-2">
-        <div class="section-label">01 // About the Event</div>
-        <h3>One campus. One day.<br>A full cloud curriculum.</h3>
-        <p>Student Builder Community Day brings the AWS Cloud Club at Rungta together with builders from across Chhattisgarh for a day of real workshops — not keynote-only sessions.</p>
-        <p>Whether you've never opened the AWS console or you're already shipping on Lambda, there's a track built exactly for where you are.</p>
+      <div class="about-content">
+        <div class="section-label">Campus Event Cell</div>
+        <h3>One campus. Every club.<br>Built for student builders.</h3>
+        <p>From AWS Student Builder Community Day and Kiro Quest to VYOM, RUVerse TechFest, and campus treasure hunts, every department and club runs on one shared calendar.</p>
         <ul class="feature-list">
-          <li>Hands-on AWS Labs & Real Cloud Workshops</li>
-          <li>AI/ML Sessions with Amazon Bedrock & SageMaker</li>
-          <li>Live Build Sprint — ship something by 5 PM</li>
-          <li>Certificate + AWS Cloud Club swag for every builder</li>
+          <li>Real-time seat availability across 5 campus venues</li>
+          <li>Custom confirmation pass sent from ap2027286@gmail.com</li>
+          <li>Fast check-in desk verification with your Registration ID</li>
         </ul>
+        <div style="margin-top:20px;display:inline-flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(28,34,43,0.9);border:1px solid rgba(77,181,255,0.28);border-radius:6px;">
+          <img src="assets/sbg-logo.svg" alt="AWS Student Builders Group Logo" width="40" height="40" style="border-radius:6px;display:block;flex-shrink:0;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:#fff;">AWS Student Builders Group</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);">Rungta University Chapter · ap2027286@gmail.com</div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTO STRIP -->
-<section style="padding:0 24px 60px;">
-  <div class="container">
-    <div class="photo-strip reveal">
-      <img src="https://kimi-web-img.moonshot.cn/img/rungta.ac.in/f94e5476be31c5ac5b9f9a711703a751cdd01599.webp" alt="Rungta University Block A" loading="lazy">
-      <img src="https://kimi-web-img.moonshot.cn/img/rungta.ac.in/b48286c9b3a3a4bc4780cb79aae392e437a9d9ae.webp" alt="Rungta Library" loading="lazy">
-      <img src="https://images.pexels.com/photos/32074907/pexels-photo-32074907.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Students working on cloud projects" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- TRACKS -->
-<section>
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">02 // Tracks</div>
-      <h2 class="section-title">Six Tracks. Every Level.</h2>
-      <p class="section-desc">Pick your path and go deep. Each track runs parallel workshops and a build sprint.</p>
-    </div>
-    <div class="tracks-grid">
-      <div class="track-cell reveal"><div class="track-tag">Beginner → Advanced</div><div class="track-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg></div><h3>Generative AI & Amazon Bedrock</h3><p>Prompt engineering, RAG, and deploying your first Bedrock-powered app.</p></div>
-      <div class="track-cell reveal delay-1"><div class="track-tag">Intermediate</div><div class="track-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div><h3>Serverless on AWS</h3><p>Lambda, API Gateway, DynamoDB — a full API stack without a single server.</p></div>
-      <div class="track-cell reveal delay-2"><div class="track-tag">Beginner</div><div class="track-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><h3>Cloud Architecture Fundamentals</h3><p>VPCs, EC2, S3, and the Well-Architected Framework from scratch.</p></div>
-      <div class="track-cell reveal"><div class="track-tag">Intermediate</div><div class="track-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div><h3>DevOps & CI/CD</h3><p>CodePipeline, Docker, ECS — commit to production in minutes.</p></div>
-      <div class="track-cell reveal delay-1"><div class="track-tag">All Levels</div><div class="track-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3>Security in the Cloud</h3><p>IAM, KMS, GuardDuty — who can access what and why it matters.</p></div>
-      <div class="track-cell reveal delay-2"><div class="track-tag">All Levels</div><div class="track-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div><h3>Open Source & Community</h3><p>Contributing to AWS open-source tools and building your community profile.</p></div>
-    </div>
-    <div style="margin-top:24px;" class="reveal">
-      <a href="tracks.html" class="btn-ghost">Explore All Tracks →</a>
     </div>
   </div>
 </section>
 
 <!-- SPEAKERS -->
-<section>
+<section style="padding-top:16px;">
   <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">03 // Speakers</div>
-      <h2 class="section-title">Featured Speakers</h2>
-      <p class="section-desc">AWS Solutions Architects, ML specialists, and community builders sharing real knowledge.</p>
-    </div>
-    <div class="speakers-grid">
-      <div class="speaker-card reveal">
-        <div class="speaker-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="Rahul Sharma" loading="lazy"></div>
-        <div class="speaker-info"><div class="speaker-name">Rahul Sharma</div><div class="speaker-role">Solutions Architect</div><div class="speaker-org">Amazon Web Services</div></div>
+    <div class="section-header">
+      <div>
+        <div class="section-label">Mentors &amp; Leads</div>
+        <h2 class="section-title">Featured Speakers</h2>
+        <p class="section-desc">AWS architects, faculty coordinators, and student organizers leading our sessions.</p>
       </div>
-      <div class="speaker-card reveal delay-1">
-        <div class="speaker-img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face" alt="Priya Patel" loading="lazy"></div>
-        <div class="speaker-info"><div class="speaker-name">Priya Patel</div><div class="speaker-role">Cloud Developer Advocate</div><div class="speaker-org">AWS India</div></div>
-      </div>
-      <div class="speaker-card reveal delay-2">
-        <div class="speaker-img"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face" alt="Amit Verma" loading="lazy"></div>
-        <div class="speaker-info"><div class="speaker-name">Amit Verma</div><div class="speaker-role">Student Builder Lead</div><div class="speaker-org">AWS SBG Rungta</div></div>
-      </div>
-      <div class="speaker-card reveal delay-3">
-        <div class="speaker-img"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face" alt="Sneha Gupta" loading="lazy"></div>
-        <div class="speaker-info"><div class="speaker-name">Sneha Gupta</div><div class="speaker-role">ML Specialist</div><div class="speaker-org">AWS AI/ML Team</div></div>
-      </div>
+      <a href="speakers.html" class="btn-ghost">All Speakers →</a>
     </div>
-    <div style="margin-top:24px;" class="reveal">
-      <a href="speakers.html" class="btn-ghost">View All 8 Speakers →</a>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-banner">
-  <div class="reveal">
-    <div class="section-label" style="margin-bottom:16px;">04 // Join Us</div>
-    <h2>500 seats. First come, first built.</h2>
-    <p>Registration takes under a minute and holds your seat instantly — no payment, no catch.</p>
-    <div class="cta-btns">
-      <a href="register.html" class="btn-primary">Reserve Your Seat — Free</a>
-      <a href="agenda.html" class="btn-ghost">See the Full Agenda</a>
-    </div>
+    <div class="speakers-grid" id="homeSpeakersGrid"></div>
   </div>
 </section>
 
@@ -1034,129 +821,198 @@ section {
 <footer class="footer">
   <div class="footer-grid">
     <div>
-      <div class="footer-brand"><div class="footer-brand-box">S</div>AWS SBG Rungta</div>
-      <p class="footer-desc">Organized by the AWS Cloud Club at Rungta University — a student-led community under the AWS Student Builder program. Bhilai, Chhattisgarh, India.</p>
-      <div class="footer-soc">
-        <a href="#">X</a><a href="#">in</a><a href="#">ig</a><a href="#">yt</a>
-      </div>
+      <div class="footer-brand"><img src="assets/sbg-logo.svg" alt="AWS Student Builders Group" width="28" height="28" style="border-radius:4px;display:block;flex-shrink:0;">Rungta University · Student Builders Group</div>
+      <p class="footer-desc">Campus event management portal for Rungta University &amp; AWS Student Builders Group, Kohka-Kurud Road, Bhilai, Chhattisgarh 490024.</p>
     </div>
     <div>
-      <div class="footer-col-title">Event</div>
+      <div class="footer-col-title">Events</div>
       <ul class="footer-links">
+        <li><a href="events.html">Events Directory</a></li>
         <li><a href="tracks.html">Tracks</a></li>
         <li><a href="agenda.html">Agenda</a></li>
         <li><a href="speakers.html">Speakers</a></li>
-        <li><a href="register.html">Register</a></li>
       </ul>
     </div>
     <div>
-      <div class="footer-col-title">Info</div>
+      <div class="footer-col-title">Campus</div>
       <ul class="footer-links">
-        <li><a href="venue.html">Venue & FAQ</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="venue.html">Venues &amp; FAQ</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="#">AWS Free Tier</a></li>
-        <li><a href="#">Certifications</a></li>
       </ul>
     </div>
     <div>
       <div class="footer-col-title">Contact</div>
       <ul class="footer-links">
-        <li><a href="mailto:sbg@rungta.ac.in">sbg@rungta.ac.in</a></li>
-        <li><a href="#">Bhilai, CG 490024</a></li>
+        <li><a href="mailto:ap2027286@gmail.com">ap2027286@gmail.com</a></li>
+        <li><a href="mailto:events@rungta.ac.in">events@rungta.ac.in</a></li>
+        <li><a href="venue.html">Bhilai, CG 490024</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 AWS Cloud Club, Rungta University · Bhilai, Chhattisgarh, India</span>
-    <span style="color:rgba(255,255,255,0.2);">Community-organized student event, not affiliated with Amazon Web Services, Inc.</span>
+    <span>© 2026 Rungta University Event Cell · Bhilai, Chhattisgarh</span>
+    <span>AWS Student Builder Group &amp; Campus Clubs</span>
   </div>
 </footer>
 
+<script src="assets/portal-api.js"></script>
 <script>
-// ===== IMAGE SLIDESHOW =====
-const slides = document.querySelectorAll('.slide');
-const dotsContainer = document.getElementById('slideDots');
-let current = 0;
-let timer;
+(async function () {
+  const API = window.RungtaPortalAPI;
+  const esc = API.escapeHtml;
+  let catalog;
+  try {
+    catalog = await API.getCatalog(true);
+  } catch {
+    document.getElementById('homeEventsGrid').innerHTML = '<div style="grid-column:1/-1;padding:36px;text-align:center;color:#f87171;border:1px solid var(--border);background:var(--bg-card);">Unable to load campus events right now. Please try again shortly.</div>';
+    return;
+  }
 
-slides.forEach((_,i) => {
-  const dot = document.createElement('div');
-  dot.className = 'sdot' + (i === 0 ? ' active' : '');
-  dot.addEventListener('click', () => goTo(i));
-  dotsContainer.appendChild(dot);
-});
+  const ann = catalog.announcement;
+  if (ann && ann.enabled && ann.text) {
+    document.getElementById('noticeBadge').textContent = ann.badge || 'NOTICE';
+    document.getElementById('noticeText').textContent = ann.text;
+    const link = document.getElementById('noticeLink');
+    link.textContent = ann.linkText || 'Register →';
+    link.href = ann.linkUrl || 'register.html';
+    document.getElementById('noticeBar').classList.add('show');
+  }
 
-function goTo(n) {
-  slides[current].classList.remove('active');
-  dotsContainer.children[current].classList.remove('active');
-  current = (n + slides.length) % slides.length;
-  slides[current].classList.add('active');
-  dotsContainer.children[current].classList.add('active');
-}
+  document.getElementById('statEvents').textContent = catalog.stats.totalEvents;
+  document.getElementById('statRegs').textContent = catalog.stats.totalRegistrations;
+  document.getElementById('statCapacity').textContent = catalog.stats.totalCapacity;
+  document.getElementById('statVenues').textContent = catalog.stats.totalVenues;
 
-function startAuto() {
-  timer = setInterval(() => goTo(current + 1), 5000);
-}
-function stopAuto() { clearInterval(timer); }
-
-startAuto();
-document.querySelector('.hero').addEventListener('mouseenter', stopAuto);
-document.querySelector('.hero').addEventListener('mouseleave', startAuto);
-
-// ===== COUNTDOWN =====
-const eventDate = new Date('2026-09-12T08:30:00+05:30').getTime();
-function updateCountdown() {
-  const diff = Math.max(0, eventDate - Date.now());
-  document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2,'0');
-  document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
-  document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
-  document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-// ===== MARQUEE =====
-const services = ['Amazon Bedrock','AWS Lambda','Amazon S3','Amazon EC2','SageMaker','AWS Amplify','DynamoDB','AWS CDK','Amazon Q','AWS IAM','CloudFront','Step Functions','AWS Fargate','Amazon RDS','CodePipeline','Amazon EKS','CloudWatch','AWS Glue'];
-const track = document.getElementById('marquee');
-[...services, ...services].forEach(s => {
-  const el = document.createElement('span');
-  el.className = 'mchip';
-  el.textContent = s;
-  track.appendChild(el);
-});
-
-// ===== SCROLL REVEAL + COUNTER =====
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      en.target.classList.add('visible');
-      const n = en.target.querySelector('.stat-num');
-      if (n) {
-        const target = parseInt(n.dataset.val);
-        let cur = 0;
-        const ivl = setInterval(() => {
-          cur += target / 40;
-          if (cur >= target) { cur = target; clearInterval(ivl); }
-          n.textContent = Math.floor(cur);
-        }, 50);
-      }
+  const eventsSorted = catalog.events.slice().sort((a, b) => new Date(a.date) - new Date(b.date));
+  const nowTs = Date.now();
+  const nextEv = eventsSorted.find(e => new Date(e.date + 'T09:00:00+05:30').getTime() > nowTs) || eventsSorted[0];
+  if (nextEv) {
+    document.getElementById('countdownCaption').textContent = 'Next Event: ' + nextEv.title + ' · ' + nextEv.displayDate;
+    const targetTs = new Date(nextEv.date + 'T09:00:00+05:30').getTime();
+    function tick() {
+      const diff = Math.max(0, targetTs - Date.now());
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  let activeCat = 'all';
+  let searchQuery = '';
+
+  function renderEvents() {
+    const grid = document.getElementById('homeEventsGrid');
+    const filtered = catalog.events.filter(ev => {
+      const catMatch = activeCat === 'all' || ev.category.toLowerCase() === activeCat.toLowerCase();
+      const q = searchQuery.trim().toLowerCase();
+      const textMatch = !q ||
+        ev.title.toLowerCase().includes(q) ||
+        ev.organizer.toLowerCase().includes(q) ||
+        ev.venue.toLowerCase().includes(q) ||
+        ev.summary.toLowerCase().includes(q);
+      return catMatch && textMatch;
+    }).slice(0, 6);
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:36px;text-align:center;border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);">No matching events found.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(ev => {
+      const regCount = ev.registeredCount || 0;
+      const pct = Math.min(100, Math.round((regCount / ev.capacity) * 100));
+      const statusLabel = ev.status === 'open' ? 'Open' : ev.status === 'filling' ? 'Filling Fast' : ev.status === 'upcoming' ? 'Upcoming' : ev.status;
+      return `
+        <article class="event-card">
+          <div class="event-thumb">
+            <img src="${esc(ev.image)}" alt="${esc(ev.title)}" loading="lazy">
+            <div class="event-badges">
+              <span class="ev-cat">${esc(ev.category)}</span>
+              <span class="ev-status st-${esc(ev.status)}">${esc(statusLabel)}</span>
+            </div>
+          </div>
+          <div class="event-body">
+            <div class="event-org">${esc(ev.organizer)}</div>
+            <h3 class="event-title">${esc(ev.title)}</h3>
+            <p class="event-desc">${esc(ev.summary)}</p>
+            <div class="event-meta">
+              <div class="meta-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>${esc(ev.displayDate)} · ${esc(ev.time)}</span></div>
+              <div class="meta-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${esc(ev.venue)}</span></div>
+            </div>
+            <div class="seat-bar-wrap">
+              <div class="seat-bar-top">
+                <span>${regCount} / ${ev.capacity} registered</span>
+                <span>${Math.max(0, ev.capacity - regCount)} left</span>
+              </div>
+              <div class="seat-bar"><div class="seat-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="event-actions">
+              <a href="register.html?event=${encodeURIComponent(ev.id)}" class="btn-primary">Register</a>
+              <a href="agenda.html?event=${encodeURIComponent(ev.id)}" class="btn-ghost">Agenda</a>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderEvents();
+    });
   });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// ===== NAV SCROLL =====
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar').style.borderBottomColor = 
-    window.scrollY > 40 ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.08)';
-});
+  document.getElementById('eventSearch').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderEvents();
+  });
 
-// ===== MOBILE MENU =====
+  renderEvents();
+
+  document.getElementById('homeSpeakersGrid').innerHTML = catalog.speakers.slice(0, 4).map(s => `
+    <div class="speaker-card">
+      <div class="speaker-img"><img src="${esc(s.image)}" alt="${esc(s.name)}" loading="lazy"></div>
+      <div class="speaker-info">
+        <div class="speaker-name">${esc(s.name)}</div>
+        <div class="speaker-role">${esc(s.role)}</div>
+        <div class="speaker-org">${esc(s.org)}</div>
+      </div>
+    </div>`).join('');
+})();
+
 function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
 document.addEventListener('click', e => {
   if (!e.target.closest('.nav') && !e.target.closest('.mobile-menu'))
     document.getElementById('mobileMenu').classList.remove('open');
 });
+
+// Hero background slideshow
+(function () {
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('slideDots');
+  if (!slides.length || !dotsContainer) return;
+  let currentSlide = 0;
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'sdot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  function goToSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dotsContainer.children[currentSlide].classList.remove('active');
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dotsContainer.children[currentSlide].classList.add('active');
+  }
+  setInterval(() => goToSlide(currentSlide + 1), 5000);
+})();
 </script>
 </body>
 </html>
